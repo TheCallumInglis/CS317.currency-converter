@@ -9,6 +9,22 @@ class View {
         this.bankFeeInput = document.getElementById('bankFeeInput');
     }
 
+    // For each currency, add as option in the select menus, sorted alphabetically
+    setupCurrencyOptions(shortCodes) {
+        shortCodes.sort().forEach(code => {
+
+            let option = document.createElement("option");
+            option.text = code;
+            option.value = code;
+            this.currencyFromInput.add(option);
+
+            let option1 = document.createElement("option");
+            option1.text = code;
+            option1.value = code;
+            this.currencyToInput.add(option1);
+        });
+    }
+
     setupClearBtn(handler) {
         document.getElementById("clearBtn").addEventListener("click", handler);
     }

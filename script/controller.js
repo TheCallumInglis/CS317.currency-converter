@@ -9,6 +9,8 @@ const initialise = e => {
 
     model.initCurrency();
 
+    view.setupCurrencyOptions(model.getCurrencyShortCodes());
+
     view.setupClearBtn(()=>{
         view.clear();
         model.clearSavedCurrency();
