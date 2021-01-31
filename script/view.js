@@ -6,6 +6,7 @@ class View {
         this.currencyFromInput = document.getElementById('currencyFromInput');
         this.amountToInput = document.getElementById('amountToInput');
         this.currencyToInput = document.getElementById('currencyToInput');
+        this.bankFeeInput = document.getElementById('bankFeeInput');
     }
 
     setupClearBtn(handler) {
@@ -25,14 +26,17 @@ class View {
         });
     }
 
-    setupCurrencyChange(handlerFrom, handlerTo) {
+    // @TODO Reduce overhead by using input name as saved field?
+    setupCurrencyChange(handlerFrom, handlerTo, handlerFee) {
         this.currencyFromInput.addEventListener("change", handlerFrom);
         this.currencyToInput.addEventListener("change", handlerTo);
+        this.bankFeeInput.addEventListener("change", handlerFee);
     }
 
-    setupCurrency(values) {
+    setupSavedFields(values) {
         this.currencyFromInput.value = values.currencyFrom;
         this.currencyToInput.value = values.currencyTo;
+        this.bankFeeInput.value = values.bankFee;
     }
 
     showConversion(conversion) {
@@ -55,7 +59,8 @@ class View {
             "amountFrom" : this.amountFromInput.value,
             "currencyFrom" : this.currencyFromInput.value,
             "amountTo" : this.amountToInput.value,
-            "currencyTo" : this.currencyToInput.value
+            "currencyTo" : this.currencyToInput.value,
+            "bankFee" : this.bankFeeInput.value
         };
     }
 }

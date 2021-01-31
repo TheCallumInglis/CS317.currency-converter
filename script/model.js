@@ -11,10 +11,11 @@ class Model{
         };
     }
 
-    // Convert from given to target currency
+    // Convert from given to target currency, applying bank fee where appropriate
     convert(values){
         let amountFromEUR = values.amountFrom / this.rates[values.currencyFrom]; // Convert to Euro
-        return Math.round(amountFromEUR * this.rates[values.currencyTo]); // Convert from Euro to target currency
+        let conversion = amountFromEUR * this.rates[values.currencyTo]; // Convert from Euro to target currency
+        return Math.round(values.bankFee * conversion); // Apply bank fee
     }
 
     initCurrency() {
@@ -25,21 +26,30 @@ class Model{
         if (localStorage.getItem("currencyTo") === null) {
             localStorage.setItem("currencyTo", "EUR");
         }
+
+        if (localStorage.getItem("bankFee") === null) {
+            localStorage.setItem("bankFee", "1");
+        }
     }
 
-    saveCurrency(key, value) {
+    saveField(key, value) {
         localStorage.setItem(key, value);
     }
 
-    getCurrency() {
+    getSavedFields() {
         return {
             "currencyFrom" : localStorage.getItem("currencyFrom"),
-            "currencyTo" : localStorage.getItem("currencyTo")
+            "currencyTo" : localStorage.getItem("currencyTo"),
+            "bankFee" : localStorage.getItem("bankFee")
         };
     }
 
+    /*
+        N.B. could use localstorage.clear() here instead of explicitly listing all keys
+     */
     clearSavedCurrency() {
         localStorage.removeItem("currencyFrom");
         localStorage.removeItem("currencyTo");
+        localStorage.removeItem("bankFee");
     }
 }

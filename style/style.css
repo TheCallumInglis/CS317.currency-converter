@@ -58,6 +58,10 @@ footer {
     width: 100%;
 }
 
+.left {
+    text-align: left;
+}
+
 .row {
     width: 100%;
     display: block;

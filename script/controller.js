@@ -21,13 +21,16 @@ const initialise = e => {
 
     view.setupKeypressBtn();
 
-    view.setupCurrencyChange(event => {
-        model.saveCurrency("currencyFrom", event.target.value);
+    view.setupCurrencyChange(
+        event => {
+        model.saveField("currencyFrom", event.target.value);
     }, event => {
-        model.saveCurrency("currencyTo", event.target.value);
+        model.saveField("currencyTo", event.target.value);
+    }, event => {
+        model.saveField("bankFee", event.target.value);
     });
 
-    view.setupCurrency(model.getCurrency());
+    view.setupSavedFields(model.getSavedFields());
 };
 
 window.addEventListener("load", initialise);
