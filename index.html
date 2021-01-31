@@ -13,7 +13,6 @@
 </header>
 
 <main>
-    <form action="#" id="form">
     <div class="row inputs">
         <div class="col col-3 amountLbl">
             <label for="amountFromInput">Visiting: </label>
@@ -24,11 +23,7 @@
         </div>
 
         <div class="col col-3">
-            <select name="currencyFromInput" id="currencyFromInput" class="currency">
-                <option value="GBP" selected>GBP</option>
-                <option value="EUR">EUR</option>
-                <option value="PLN">PLN</option>
-            </select>
+            <select name="currencyFromInput" id="currencyFromInput" class="currency"></select>
         </div>
     </div>
 
@@ -44,14 +39,9 @@
         </div>
 
         <div class="col col-3">
-            <select name="currencyToInput" id="currencyToInput" class="currency">
-                <option value="GBP">GBP</option>
-                <option value="EUR" selected>EUR</option>
-                <option value="PLN">PLN</option>
-            </select>
+            <select name="currencyToInput" id="currencyToInput" class="currency"></select>
         </div>
     </div>
-    </form>
 
     <div class="mt-2 keypad">
         <div class="row mt-2 center">
@@ -97,6 +87,21 @@
             <div class="col col-4">
                 <button class="btn col-12" id="calcBtn">=</button>
             </div>
+        </div>
+    </div>
+
+    <div class="row inputs mt-2">
+        <div class="col col-6 amountLbl">
+            <label for="bankFeeInput">Bank Fee: </label>
+        </div>
+
+        <div class="col col-6 left">
+            <select name="bankFeeInput" id="bankFeeInput" class="currency left">
+                <option value="1">0%</option>
+                <option value="1.02">2%</option>
+                <option value="1.04">4%</option>
+                <option value="1.06">6%</option>
+            </select>
         </div>
     </div>
 </main>
