@@ -1,0 +1,40 @@
+.keypad > div > div > .btn {
+    height: 15vh;
+    font-size: 7vh;
+    background-color: #4169e1;
+    color: white;
+    border: 2px solid white;
+}
+
+.keypad > div > div > .btn:focus {
+    outline-color: white;
+}
+
+.row {
+    width: 100%;
+    display: block;
+}
+
+.col {
+    display: inline-block;
+}
+
+.col-2 {
+    width: 21.5%;
+}
+
+.col-4 {
+    width: 32.5%
+}
+
+.col-8 {
+    width: 54.5%
+}
+
+.col-12 {
+    width: 90%;
+}
+
+.mt-2 {
+    margin-top: 2%;
+}
