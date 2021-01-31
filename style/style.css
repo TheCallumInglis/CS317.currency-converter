@@ -1,18 +1,67 @@
+* {
+    margin: 0;
+    padding: 0;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    font-family: sans-serif;
+    margin: 0.2rem 0 0.1rem 0;
+}
+
+div.inputs {
+    height: 1.6rem;
+    font-size: 1.3rem;
+}
+
+.amountLbl {
+    text-align: right;
+}
+
+input.amount {
+    height: inherit;
+    font-size: inherit;
+}
+
+select.currency {
+    height: inherit;
+    font-size: inherit;
+}
+
+.center {
+    text-align: center;
+}
+
 .keypad > div > div > .btn {
-    height: 15vh;
+    height: 15vh; /* @TODO Fix relative sizing */
     font-size: 7vh;
     background-color: #4169e1;
     color: white;
-    border: 2px solid white;
+    border: 0.1rem solid white;
 }
 
 .keypad > div > div > .btn:focus {
     outline-color: white;
 }
 
+footer {
+    text-align: center;
+    position: absolute;
+    bottom: 0;
+    margin: 0 auto;
+    width: 100%;
+}
+
 .row {
     width: 100%;
     display: block;
+    text-align: center;
 }
 
 .col {
@@ -20,15 +69,27 @@
 }
 
 .col-2 {
-    width: 21.5%;
+    width: 15.67%;
+}
+
+.col-3 {
+    width: 24%;
 }
 
 .col-4 {
-    width: 32.5%
+    width: 32.5%;
+}
+
+.col-6 {
+    width: 48%
+}
+
+.col-7 {
+    width: 56%
 }
 
 .col-8 {
-    width: 54.5%
+    width: 47.68%
 }
 
 .col-12 {
