@@ -3,11 +3,12 @@
 
 let model, view;
 
-const initialise = e => {
+const initialise = () => {
     model = new Model();
     view = new View();
 
     model.initCurrency();
+    model.loadRates();
 
     view.setupCurrencyOptions(model.getCurrencyShortCodes());
 
@@ -17,7 +18,6 @@ const initialise = e => {
     });
 
     view.setupCalcBtn(()=>{
-        // @TODO Error Handling
         view.showConversion(model.convert(view.getValues()));
     });
 
