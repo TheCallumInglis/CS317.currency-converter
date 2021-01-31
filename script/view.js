@@ -13,15 +13,15 @@ class View {
     setupCurrencyOptions(shortCodes) {
         shortCodes.sort().forEach(code => {
 
-            let option = document.createElement("option");
-            option.text = code;
-            option.value = code;
-            this.currencyFromInput.add(option);
+            let optionFrom = document.createElement("option");
+            optionFrom.text = code;
+            optionFrom.value = code;
+            this.currencyFromInput.add(optionFrom);
 
-            let option1 = document.createElement("option");
-            option1.text = code;
-            option1.value = code;
-            this.currencyToInput.add(option1);
+            let optionTo = document.createElement("option");
+            optionTo.text = code;
+            optionTo.value = code;
+            this.currencyToInput.add(optionTo);
         });
     }
 
@@ -34,8 +34,8 @@ class View {
     }
 
     setupKeypressBtn() {
-        const inputBtns = document.querySelectorAll('button[id^=inputBtn]');
-        inputBtns.forEach(btn => {
+        const inputButtons = document.querySelectorAll('button[id^=inputBtn]');
+        inputButtons.forEach(btn => {
             btn.addEventListener('click', event => {
                 this.keypress(event.target.value);
             });
@@ -56,7 +56,17 @@ class View {
     }
 
     showConversion(conversion) {
+        if (!conversion) {
+            this.conversionError("Error: You have chosen an invalid currency, or conversion data is not available at this time");
+            return;
+        }
+
         this.amountToInput.value = conversion;
+    }
+
+    // @TODO Improve on error style
+    conversionError(error) {
+        alert(error);
     }
 
     keypress(keypress) {
