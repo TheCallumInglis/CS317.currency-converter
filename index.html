@@ -6,7 +6,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <title>Travel Rates</title>
-    <link rel="stylesheet" href="style/normalise.css">
     <link rel="stylesheet" href="style/style.css">
     <link rel="apple-touch-icon" sizes="128x128" href="favicon.ico">
     <link rel="icon" sizes="192x192" href="favicon.ico">
@@ -173,5 +172,16 @@ Icons made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from
 <script src="script/model.js"></script>
 <script src="script/view.js"></script>
 <script src="script/controller.js"></script>
+
+
+<script>
+    if('serviceWorker' in navigator) {
+        navigator.serviceWorker
+            .register('sw.js')
+            .then(function() {
+                console.log("Service Worker Registered");
+            });
+    }
+</script>
 </body>
 </html>

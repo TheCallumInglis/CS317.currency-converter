@@ -70,7 +70,7 @@ class Model{
 
         if (localStorage.getItem("savedRates") !== null &&
             localStorage.getItem("savedRatesTimestamp") !== null &&
-            localStorage.getItem("savedRatesTimestamp") > (Date.now() - (60 * 60 *24)))
+            localStorage.getItem("savedRatesTimestamp") > (Date.now() - (60 * 60 * 24 * 1000)))
         {
             console.log("Loading Saved Rates");
             this.rates.rates = JSON.parse(localStorage.getItem("savedRates"));
