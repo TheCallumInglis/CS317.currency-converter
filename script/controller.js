@@ -32,7 +32,7 @@ const initialise = () => {
 
     view.setupClearBtn(()=>{
         view.clear();
-        model.clearSavedCurrency();
+        // model.clearSavedCurrency(); // If you wanted to reset saved currencies, you could do this here
     });
 
     view.setupCalcBtn(()=>{
