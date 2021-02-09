@@ -14,12 +14,15 @@ class Model{
         let currencyFromRate = this.rates.getRate(values.currencyFrom);
         let currencyToRate = this.rates.getRate(values.currencyTo);
 
+        // Handling of 0/empty value
+        if (values.amountFrom === "") { values.amountFrom = 0; }
+
         if (!currencyFromRate || !currencyToRate) { return false; }
 
         let amountFromEUR = values.amountFrom / currencyFromRate; // Convert to Euro
         let conversion = amountFromEUR * currencyToRate; // Convert from Euro to target currency
 
-        return Math.round(values.bankFee * conversion); // Apply bank fee
+        return ((values.bankFee / 100) + 1) * conversion; // Apply bank fee
     }
 
     initCurrency() {
@@ -32,7 +35,7 @@ class Model{
         }
 
         if (localStorage.getItem("bankFee") === null) {
-            localStorage.setItem("bankFee", "1");
+            localStorage.setItem("bankFee", "0");
         }
     }
 
@@ -64,7 +67,49 @@ class Model{
         ];
     }
 
-    loadRates() {
+    loadRates(displayErrorCallback) {
+        // Load Local Rates
+        if (localStorage.getItem("savedRates") !== null &&
+            localStorage.getItem("savedRatesTimestamp") !== null &&
+            localStorage.getItem("savedRatesTimestamp") > (Date.now() - (60 * 60 * 24 * 1000)))
+        {
+            this.rates.rates = JSON.parse(localStorage.getItem("savedRates"));
+
+            displayErrorCallback ({
+                "result" : true,
+                "status" : "success",
+                "message" : "Loaded Saved Rates"
+            });
+
+        } else {
+            // We do not have any local rates stored, try to sync
+            this.refreshRates(displayErrorCallback, null);
+        }
+    }
+
+    // Try to Refresh if out of date or manually triggered
+    refreshRates(displayErrorCallback, lastSyncedCallback) {
+
+        // Handle refresh when no network available
+        if (!window.navigator.onLine) {
+            if (localStorage.getItem("savedRates") !== null) {
+                displayErrorCallback ({
+                    "result" : false,
+                    "status" : "warning",
+                    "message" : "Network Error. Using Old Local Rates."
+                });
+            } else {
+                displayErrorCallback ({
+                    "result" : false,
+                    "status" : "error",
+                    "message" : "Network Error. App Unavailable.",
+                    "halt" : true
+                });
+            }
+
+            return;
+        }
+
         let req = new XMLHttpRequest();
         let that = this;
 
@@ -83,10 +128,28 @@ class Model{
                     fields[i].getAttribute("rate")
                 );
             }
+
+            // Save rates & timestamp locally
+            localStorage.setItem("savedRates", JSON.stringify(that.rates.getRates()));
+            localStorage.setItem("savedRatesTimestamp", Date.now().toString());
+
+            displayErrorCallback ({
+                "result" : true,
+                "status" : "success",
+                "message" : "Rates Updated Successfully"
+            });
         });
 
         req.open("GET", ECB_RATES, true);
         req.send();
+    }
+
+    getLastSync() {
+        if (localStorage.getItem("savedRatesTimestamp") !== null) {
+            return localStorage.getItem("savedRatesTimestamp");
+        } else {
+            return false;
+        }
     }
 }
 
@@ -108,5 +171,9 @@ class Rates {
         }
 
         return this.rates[currency];
+    }
+
+    getRates() {
+        return this.rates;
     }
 }
