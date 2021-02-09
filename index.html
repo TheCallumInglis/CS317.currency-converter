@@ -25,7 +25,7 @@ Icons made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from
 </div>
 
 <!--Sidebar-->
-<div id="menuPopup" class="hidden">
+<div id="menuPopup" class="fade-in hidden">
     <div class="col" style="margin: 0 1rem;">
         <div class="country">
             <a href="#" id="currencyFromBtn">
@@ -67,14 +67,16 @@ Icons made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from
 
         <br>
 
-        <div class="row inputs mt-2 country">
-<!--            @TODO Style -->
-            <a class="col col-12 center" id="bankFeeBtn" style="color: white;">
+        <div class="country">
+            <a href="#" id="bankFeeBtn">
                 <p>Bank Fee</p>
-                <p><span id="bankFeeInput">0</span>%</p>
+
+                <p>
+                    <span id="bankFeeInput">0</span>%
+                </p>
             </a>
 
-            <div class="bankFee hidden" id="bankFeeList">
+            <div class="currencyList bankFee hidden" id="bankFeeList">
                 <button class="bankFeeBtn" value="0">0%</button>
                 <button class="bankFeeBtn" value="2">2%</button>
                 <button class="bankFeeBtn" value="4">4%</button>
@@ -82,11 +84,17 @@ Icons made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from
             </div>
         </div>
 
-<!--        @TODO Last refreshed -->
+        <a href="#" id="syncRatesBtn">
+            <div class="country lastSync">
+                <p class="heavy">Last Sync</p>
+                <p>
+                    <span id="lastSyncDateLbl">dd/mm/yy</span>
+                    <span id="lastSyncTimeLbl">hh:mm</span>
+                </p>
 
-<!--        @TODO About App -->
-
-<!--        @TODO Force refresh-->
+                <p class="italic">Reload</p>
+            </div>
+        </a>
     </div>
 </div>
 
@@ -95,69 +103,70 @@ Icons made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from
 </header>
 
 <main>
-    <div class="col col-12">
+    <div class="inputs display">
+        <div class="col col-12">
+            <div class="col col-12 screen">
+                <div>
+                    <input class="col-10 amount" id="amountToInput" disabled value="--">
+                    <div class="col col-2 currencyTextSmall" id="outOfFocusCurrency"> <span></span> </div>
+                </div>
 
-        <div class="row inputs display">
-            <div class="col col-12">
-<!--                @TODO STYLE -->
-                <div class="col col-12" style="background: blue;padding: 0.5rem 0;">
-                    <div class="row">
-                        <input class="col-10 amount" id="amountToInput" disabled value="--">
-                        <div class="col col-2 currencyTextSmall" id="outOfFocusCurrency"> <span></span> </div>
-                    </div>
-
-                    <div class="row">
-                        <input class="col-10 amount" id="amountFromInput" placeholder="0" disabled>
-                        <div class="col col-2 currencyText" id="focusCurrency"></div>
-                    </div>
+                <div>
+                    <input class="col-10 amount" id="amountFromInput" placeholder="0" disabled>
+                    <div class="col col-2 currencyText" id="focusCurrency"></div>
                 </div>
             </div>
         </div>
+        <div class="col col-12">
+            <div id="status" class="hidden">
 
-        <div class="col col-12 keypad">
-            <div class="row mt-2 center">
-                <div class="col col-4">
-                    <button class="btn col-12" value="7" id="inputBtn7">7</button>
-                </div>
-                <div class="col col-4">
-                    <button class="btn col-12" value="8" id="inputBtn8">8</button>
-                </div>
-                <div class="col col-4">
-                    <button class="btn col-12" value="9" id="inputBtn9">9</button>
-                </div>
             </div>
-            <div class="row mt-2 center">
-                <div class="col col-4">
-                    <button class="btn col-12" value="4" id="inputBtn4">4</button>
-                </div>
-                <div class="col col-4">
-                    <button class="btn col-12" value="5" id="inputBtn5">5</button>
-                </div>
-                <div class="col col-4">
-                    <button class="btn col-12" value="6" id="inputBtn6">6</button>
-                </div>
+        </div>
+    </div>
+
+    <div class="col col-12 keypad">
+        <div class="center">
+            <div class="col col-4">
+                <button class="btn col-12" value="7" id="inputBtn7">7</button>
             </div>
-            <div class="row mt-2 center">
-                <div class="col col-4">
-                    <button class="btn col-12" value="1" id="inputBtn1">1</button>
-                </div>
-                <div class="col col-4">
-                    <button class="btn col-12" value="2" id="inputBtn2">2</button>
-                </div>
-                <div class="col col-4">
-                    <button class="btn col-12" value="3" id="inputBtn3">3</button>
-                </div>
+            <div class="col col-4">
+                <button class="btn col-12" value="8" id="inputBtn8">8</button>
             </div>
-            <div class="row mt-2 center">
-                <div class="col col-4">
-                    <button class="btn col-12" id="clearBtn">C</button>
-                </div>
-                <div class="col col-4">
-                    <button class="btn col-12" value="0" id="inputBtn0">0</button>
-                </div>
-                <div class="col col-4">
-                    <button class="btn col-12" id="calcBtn">=</button>
-                </div>
+            <div class="col col-4">
+                <button class="btn col-12" value="9" id="inputBtn9">9</button>
+            </div>
+        </div>
+        <div class="center">
+            <div class="col col-4">
+                <button class="btn col-12" value="4" id="inputBtn4">4</button>
+            </div>
+            <div class="col col-4">
+                <button class="btn col-12" value="5" id="inputBtn5">5</button>
+            </div>
+            <div class="col col-4">
+                <button class="btn col-12" value="6" id="inputBtn6">6</button>
+            </div>
+        </div>
+        <div class="center">
+            <div class="col col-4">
+                <button class="btn col-12" value="1" id="inputBtn1">1</button>
+            </div>
+            <div class="col col-4">
+                <button class="btn col-12" value="2" id="inputBtn2">2</button>
+            </div>
+            <div class="col col-4">
+                <button class="btn col-12" value="3" id="inputBtn3">3</button>
+            </div>
+        </div>
+        <div class="center">
+            <div class="col col-4">
+                <button class="btn col-12" id="clearBtn">C</button>
+            </div>
+            <div class="col col-4">
+                <button class="btn col-12" value="0" id="inputBtn0">0</button>
+            </div>
+            <div class="col col-4">
+                <button class="btn col-12" id="calcBtn">=</button>
             </div>
         </div>
     </div>

@@ -8,7 +8,7 @@ const initialise = () => {
     view = new View();
 
     model.initCurrency();
-    model.loadRates();
+    model.loadRates(view.displayError);
 
     view.setupCurrencyOptions(model.getCurrencyShortCodes());
 
@@ -42,6 +42,17 @@ const initialise = () => {
             view.showConversion(conversion);
         }
     });
+
+    view.setupSyncRatesBtn(
+        event => {
+            model.refreshRates(view.displayError);
+            view.setupLastSync(model.getLastSync());
+
+            view.menuPopup.classList.toggle('hidden');
+            view.blackout.classList.toggle('hidden');
+            view.navBarToggle.classList.toggle("change");
+        }
+    );
 
     view.setupKeypressBtn();
 
@@ -95,6 +106,7 @@ const initialise = () => {
     );
 
     view.setupSavedFields(model.getSavedFields());
+    view.setupLastSync(model.getLastSync());
 };
 
 window.addEventListener("load", initialise);

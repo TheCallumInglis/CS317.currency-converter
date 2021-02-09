@@ -21,6 +21,9 @@ class View {
         this.currencyToList = document.getElementById('currencyToList');
         this.bankFeeList = document.getElementById('bankFeeList');
 
+        this.lastSyncDateLbl = document.getElementById('lastSyncDateLbl');
+        this.lastSyncTimeLbl = document.getElementById('lastSyncTimeLbl');
+
         this.outOfFocusCurrency = document.getElementById('outOfFocusCurrency');
         this.amountToInput = document.getElementById('amountToInput');
         this.currencyToInput = document.getElementById('currencyToInput');
@@ -33,7 +36,6 @@ class View {
     }
 
     // For each currency, add as option in the select menus, sorted alphabetically
-    // @TODO refactor!
     setupCurrencyOptions(shortCodes) {
 
         shortCodes.sort().forEach(code => {
@@ -105,6 +107,10 @@ class View {
         document.getElementById("calcBtn").addEventListener("click", handler);
     }
 
+    setupSyncRatesBtn(handler) {
+        document.getElementById("syncRatesBtn").addEventListener("click", handler);
+    }
+
     setupKeypressBtn() {
         const inputButtons = document.querySelectorAll('button[id^=inputBtn]');
         inputButtons.forEach(btn => {
@@ -144,14 +150,36 @@ class View {
         this.outOfFocusCurrency.textContent = values.currencyTo;
     }
 
+    setupLastSync(timestamp) {
+        if (timestamp !== false) {
+            let date = new Date(Number(timestamp));
+
+            let year = date.getUTCFullYear();
+            let month = "0" + date.getMonth();
+            let day = "0" + date.getDay();
+
+            let hours = "0" + date.getHours();
+            let minutes = "0" + date.getMinutes();
+
+            this.lastSyncDateLbl.textContent = day.substr(-2) + "/" + month.substr(-2) + "/" + year;
+            this.lastSyncTimeLbl.textContent = hours.substr(-2) + ":" + minutes.substr(-2);
+        } else {
+            this.lastSyncDateLbl.textContent = "Never";
+            this.lastSyncTimeLbl.textContent = "";
+        }
+    }
+
     showConversion(conversion) {
         if (this.resetDue) {
             return;
         }
 
-        // @TODO Error Handling
         if (!conversion) {
-            this.conversionError("Error: You have chosen an invalid currency, or conversion data is not available at this time");
+            this.displayError ({
+                "result" : false,
+                "status" : "error",
+                "message" : "Conversion Failure. Try Again."
+            });
             return;
         }
 
@@ -162,11 +190,6 @@ class View {
         this.outOfFocusCurrency.textContent = this.currencyFromInput.textContent;
 
         this.resetDue = true;
-    }
-
-    // @TODO Improve on error style
-    conversionError(error) {
-        alert(error);
     }
 
     keypress(keypress) {
@@ -202,5 +225,34 @@ class View {
 
     getFlagPath() {
         return this.flagPath;
+    }
+
+    displayError(response) {
+        let statusLbl = document.getElementById("status");
+
+        statusLbl.className = "";
+        statusLbl.classList.add(response.status);
+        statusLbl.textContent = response.message;
+
+        // Very broken, app won't work so disable buttons
+        if (response.halt !== null && response.halt) {
+            const inputButtons = document.querySelectorAll('button[id*=Btn]');
+            inputButtons.forEach(btn => {
+                btn.setAttribute("disabled", "disabled");
+                btn.classList.add("disabled");
+            });
+            return;
+        } else {
+            const inputButtons = document.querySelectorAll('button[id*=Btn]');
+            inputButtons.forEach(btn => {
+                btn.removeAttribute("disabled");
+                btn.classList.remove("disabled");
+            });
+        }
+
+        setTimeout(function () {
+            statusLbl.className = "";
+            statusLbl.classList.add("hidden");
+        }, 2000);
     }
 }
