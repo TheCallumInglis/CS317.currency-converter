@@ -1,53 +1,30 @@
-* {
+*,a {
     margin: 0;
     padding: 0;
     -webkit-user-select: none;
     user-select: none;
+    font-family: sans-serif;
+    text-decoration: none;
+    color: inherit;
 }
 
 body {
     margin: 0;
+    background-color: black;
+    min-width: 300px;
 }
 
-h1 {
-    text-align: center;
-    font-family: sans-serif;
-    margin: 0.2rem 0 0.1rem 0;
+:focus {
+    outline: none;
 }
 
-div.inputs {
-    height: 1.6rem;
-    font-size: 1.3rem;
-}
-
-.amountLbl {
-    text-align: right;
-}
-
-input.amount {
-    height: inherit;
-    font-size: inherit;
-}
-
-select.currency {
-    height: inherit;
-    font-size: inherit;
-}
-
-.center {
-    text-align: center;
-}
-
-.keypad > div > div > .btn {
-    height: 15vh; /* @TODO Fix relative sizing */
-    font-size: 7vh;
-    background-color: #4169e1;
+header, footer {
+    height: 2rem;
+    font-size: 1.6rem;
+    line-height: 2rem;
     color: white;
-    border: 0.1rem solid white;
-}
-
-.keypad > div > div > .btn:focus {
-    outline-color: white;
+    background: black;
+    margin: 1.2rem 0 1.4rem;
 }
 
 footer {
@@ -58,46 +35,284 @@ footer {
     width: 100%;
 }
 
+h1 {
+    font-size: 1.6rem;
+    letter-spacing: 0.1rem;
+}
+
+.hamburger > div {
+    width: 35px;
+    height: 5px;
+    background-color: white;
+    margin: 6px 0;
+    transition: 0.4s;
+}
+
+.change .bar1 {
+    -webkit-transform: rotate(-45deg) translate(-9px, 6px);
+    transform: rotate(-45deg) translate(-9px, 6px);
+}
+
+.change .bar2 {opacity: 0;}
+
+.change .bar3 {
+    -webkit-transform: rotate(45deg) translate(-8px, -8px);
+    transform: rotate(45deg) translate(-8px, -8px);
+}
+
+div.inputs {
+    /* height: 1.6rem; */
+    font-size: 1.3rem;
+}
+
+div.display {
+    height: 6rem;
+    /* line-height: 6rem; */
+    font-size: 3.5rem;
+    /* margin: 0 0 1rem 0; */
+}
+
+input#amountToInput {
+    line-height: 1.8rem;
+    font-size: 1.4rem;
+    vertical-align: middle;
+    color: antiquewhite;
+}
+
+input#amountFromInput {
+    line-height: 4rem;
+    /* margin: 0 0 1rem 0; */
+    color: white;
+}
+
+div.currencyText {
+    font-size: 1rem;
+    color: white;
+    margin-top: 2.2rem;
+    line-height: 1rem;
+}
+
+div.currencyTextSmall {
+    font-size: 1rem;
+    color: white;
+    margin-top: 0.15rem;
+    line-height: 1.8rem;
+}
+
+input.amount::placeholder {
+    color: white;
+}
+
+input.amount {
+    height: inherit;
+    font-size: inherit;
+    border: none;
+    background: none;
+    padding: 0;
+    float: left;
+    text-align: right;
+    letter-spacing: 0.2rem;
+}
+
+select.currency {
+    height: inherit;
+    font-size: inherit;
+}
+
+.nav {
+    margin: 1rem;
+    line-height: 2rem;
+    font-size: 2rem;
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 0;
+}
+
+.country {
+    /* height: auto; */
+    background: black;
+    /* margin: 0.2rem; */
+    display: block;
+    color: white;
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 1.8rem;
+    /* height: calc(80vh / 3); */
+    margin-bottom: 0;
+    /* border-bottom: 0.1rem solid white; */
+    /* max-height: 50vh; */
+}
+
+.county:hover {
+    cursor: pointer;
+}
+
+div.countryLbl {
+    font-weight: bold;
+    font-size: 2rem;
+    margin-top: 0.5rem;
+    color: white;
+}
+
+div.flag {
+    margin: 0.3rem;
+}
+
+.center {
+    text-align: center;
+}
+
+#blackout {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    background-size: cover;
+    background: #ffffffcc;
+}
+
+.keypad {
+    position: absolute;
+    bottom: 4rem;
+    left: 0;
+}
+
+.keypad > div > div > .btn {
+    font-size: 7vh;
+    background-color: #4169e1;
+    color: white;
+    border: 0.1rem solid white;
+    height: calc((100vh - 11.8rem) / 4);
+    border-radius: 50%;
+    background: black;
+    border: 3px solid white;
+    height: 100px;
+    width: 100px;
+    margin: 0.2rem 0;
+}
+
+.keypad > div > div > .btn:hover, .keypad > div > div > .btn:active {
+    outline: none;
+    background-color: white;
+    color: black;
+}
+
 .left {
     text-align: left;
 }
 
-.row {
+button#bankFee {
+    color: white;
+    background: none;
+    border: 0.1rem solid white;
+}
+
+.hidden {
+    display: none;
+}
+
+button.bankFeeBtn, button.currencyFromBtn, button.currencyToBtn {
     width: 100%;
+    margin: 0;
+    border: none;
+    padding: unset;
+    border-top: 1px solid white;
+    line-height: 1.2rem;
+    height: 2.5rem;
+    color: white;
+    background-color: black;
+}
+
+select#bankFeeInput {
+    font-size: 0.8rem;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    line-height: 1rem;
+    outline: none;
+    background: none;
+    font-weight: bold;
+}
+
+#menuPopup {
     display: block;
-    text-align: center;
+    position: absolute;
+    width: 10rem;
+    background-color: #000000;
+    height: 91vh;
+    /* margin: 0 auto 0 auto; */
+    border-radius: 0 1rem 1rem 0;
+    padding: 8vh 0 1vh;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    overflow-x: hidden;
+}
+
+#menuPopup.hidden {
+    display:none;
+}
+
+.row {
+    /* width: 100%; */
+    /* display: block; */
+    /* float: left; */
 }
 
 .col {
     display: inline-block;
+    float: left;
+}
+
+.col-1 {
+    width: 8.33%;
 }
 
 .col-2 {
-    width: 15.67%;
+    width: 16.67%;
 }
 
 .col-3 {
-    width: 24%;
+    width: 25%;
 }
 
 .col-4 {
-    width: 32.5%;
+    width: 33.33%;
+}
+
+.col-5 {
+    width: 46.67%;
 }
 
 .col-6 {
-    width: 48%
+    width: 50%
 }
 
 .col-7 {
-    width: 56%
+    width: 58.33%
 }
 
 .col-8 {
-    width: 47.68%
+    width: 66.67%
+}
+
+.col-9 {
+    width: 75%;
+}
+
+.col-10 {
+    width: 83.33%;
+}
+
+.col-11 {
+    width: 91.66%;
 }
 
 .col-12 {
-    width: 90%;
+    width: 100%;
 }
 
 .mt-2 {

@@ -14,12 +14,13 @@ class Model{
         let currencyFromRate = this.rates.getRate(values.currencyFrom);
         let currencyToRate = this.rates.getRate(values.currencyTo);
 
+        // @TODO Error Handling of 0 value
         if (!currencyFromRate || !currencyToRate) { return false; }
 
         let amountFromEUR = values.amountFrom / currencyFromRate; // Convert to Euro
         let conversion = amountFromEUR * currencyToRate; // Convert from Euro to target currency
 
-        return Math.round(values.bankFee * conversion); // Apply bank fee
+        return ((values.bankFee / 100) + 1) * conversion; // Apply bank fee
     }
 
     initCurrency() {
@@ -65,6 +66,24 @@ class Model{
     }
 
     loadRates() {
+        // @TODO Load Local Rates
+
+        if (localStorage.getItem("savedRates") !== null &&
+            localStorage.getItem("savedRatesTimestamp") !== null &&
+            localStorage.getItem("savedRatesTimestamp") > (Date.now() - (60 * 60 *24)))
+        {
+            console.log("Loading Saved Rates");
+            this.rates.rates = JSON.parse(localStorage.getItem("savedRates"));
+
+        } else {
+            // @TODO We do not have any local rates stored
+            console.log("We have no rates");
+            this.refreshRates();
+        }
+    }
+
+    refreshRates() {
+        // @TODO Try to Refresh if out of date
         let req = new XMLHttpRequest();
         let that = this;
 
@@ -83,6 +102,10 @@ class Model{
                     fields[i].getAttribute("rate")
                 );
             }
+
+            // Save rates & timestamp locally
+            localStorage.setItem("savedRates", JSON.stringify(that.rates.getRates()));
+            localStorage.setItem("savedRatesTimestamp", Date.now().toString());
         });
 
         req.open("GET", ECB_RATES, true);
@@ -95,6 +118,8 @@ class Rates {
         this.rates = {
             "EUR" : 1
         };
+
+        this.flagPath = "assets/img/flags/";
     }
 
     addRate(currency, rate) {
@@ -108,5 +133,13 @@ class Rates {
         }
 
         return this.rates[currency];
+    }
+
+    getRates() {
+        return this.rates;
+    }
+
+    getFlag(currency) {
+        return this.flagPath + currency + ".svg";
     }
 }
