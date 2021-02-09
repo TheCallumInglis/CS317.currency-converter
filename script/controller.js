@@ -19,13 +19,13 @@ const initialise = () => {
     });
 
     view.setupNavMenus(
-        event => {
+        () => {
             view.currencyFromList.classList.toggle('hidden');
         },
-        event => {
+        () => {
             view.currencyToList.classList.toggle('hidden');
         },
-        event => {
+        () => {
             view.bankFeeList.classList.toggle('hidden');
         }
     );
@@ -44,8 +44,8 @@ const initialise = () => {
     });
 
     view.setupSyncRatesBtn(
-        event => {
-            model.refreshRates(view.displayError);
+        () => {
+            model.refreshRates(view.displayError, view.setupLastSync);
             view.setupLastSync(model.getLastSync());
 
             view.menuPopup.classList.toggle('hidden');
@@ -58,7 +58,7 @@ const initialise = () => {
 
     view.setupCurrencyPickerBtns(
         btn => {
-            btn.addEventListener('click', event => {
+            btn.addEventListener('click', () => {
                 this.currencyFromFlag.src = `${view.getFlagPath() + btn.value}.svg`;
                 this.currencyFromFlag.alt = btn.value;
                 this.currencyFromInput.textContent = btn.value;
@@ -73,7 +73,7 @@ const initialise = () => {
             });
         },
         btn => {
-            btn.addEventListener('click', event => {
+            btn.addEventListener('click', () => {
                 this.currencyToFlag.src = `${view.getFlagPath() + btn.value}.svg`;
                 this.currencyToFlag.alt = btn.value;
                 this.currencyToInput.textContent = btn.value;

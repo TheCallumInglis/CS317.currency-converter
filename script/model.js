@@ -83,12 +83,12 @@ class Model{
 
         } else {
             // We do not have any local rates stored, try to sync
-            this.refreshRates(displayErrorCallback);
+            this.refreshRates(displayErrorCallback, null);
         }
     }
 
     // Try to Refresh if out of date or manually triggered
-    refreshRates(displayErrorCallback) {
+    refreshRates(displayErrorCallback, lastSyncedCallback) {
 
         // Handle refresh when no network available
         if (!window.navigator.onLine) {
