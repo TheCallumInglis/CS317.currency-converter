@@ -3,7 +3,19 @@
 
 let model, view;
 
+const serviceWorker = () => {
+    if('serviceWorker' in navigator) {
+        navigator.serviceWorker
+            .register('sw.js')
+            .then(function() {
+                console.log("Service Worker Registered");
+            });
+    }
+};
+
 const initialise = () => {
+    serviceWorker();
+
     model = new Model();
     view = new View();
 

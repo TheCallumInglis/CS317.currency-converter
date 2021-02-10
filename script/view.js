@@ -183,8 +183,15 @@ class View {
             return;
         }
 
+        // Adjust font size as required to prevent overflow
+        let rounded = Math.round(conversion);
+        if (rounded.toString().length > 8) {
+            this.amountFromInput.style.fontSize = "65%";
+            this.focusCurrency.style.marginTop = "1.9rem";
+        }
+
         this.amountToInput.value = this.amountFromInput.value;
-        this.amountFromInput.value = Math.round(conversion);
+        this.amountFromInput.value = rounded;
 
         this.focusCurrency.textContent = this.currencyToInput.textContent;
         this.outOfFocusCurrency.textContent = this.currencyFromInput.textContent;
@@ -198,7 +205,19 @@ class View {
             this.amountFromInput.value = "";
             this.amountToInput.value = "--";
             this.outOfFocusCurrency.textContent = this.currencyToInput.textContent;
+            this.amountFromInput.style.fontSize = null;
+            this.focusCurrency.style.marginTop = null;
             this.resetDue = false;
+        }
+
+        // Limit number of chars we can display
+        if (this.amountFromInput.value.length > 7) {
+            this.displayError ({
+                "result" : false,
+                "status" : "warning",
+                "message" : "Input too long."
+            });
+            return;
         }
 
         // Remove any leading 0's by parsing to Int
